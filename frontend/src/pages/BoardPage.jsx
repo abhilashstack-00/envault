@@ -44,6 +44,7 @@ export function BoardPage() {
   const [pickedDay, setPickedDay] = useState(today);
   const day = pickedDay < today ? today : pickedDay; // moves on if the page is open past midnight
   const [choice, setChoice] = useState({ serverId: null, start: null, minutes: 60 });
+  const [formMessage, setFormMessage] = useState(null);
   const { board, error, refresh } = useBoard(day);
 
   if (!board) {
@@ -120,11 +121,19 @@ export function BoardPage() {
             servers={board.servers}
             times={times}
             selection={selection}
+            message={formMessage}
+            setMessage={setFormMessage}
             onChange={changeChoice}
             onDone={refresh}
           />
         )}
-        <MyBookings board={board} onChanged={refresh} />
+        <MyBookings
+          board={board}
+          onChanged={() => {
+            setFormMessage(null);
+            refresh();
+          }}
+        />
       </div>
     </>
   );

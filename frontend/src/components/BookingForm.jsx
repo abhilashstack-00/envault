@@ -10,11 +10,11 @@ const LENGTHS = Array.from(
   (_, index) => (index + 1) * SLOT_MINUTES
 );
 
-// BoardPage holds the selection, so clicking the board and using this form stay in step.
-export function BookingForm({ servers, times, selection, onChange, onDone }) {
+// BoardPage holds the selection, so clicking the board and using this form stay in step. It also holds
+// the message ({ type: 'error' | 'success', text }), because releasing a booking makes it out of date.
+export function BookingForm({ servers, times, selection, message, setMessage, onChange, onDone }) {
   const { server, start, end, minutes } = selection;
   const [purpose, setPurpose] = useState('');
-  const [message, setMessage] = useState(null); // { type: 'error' | 'success', text }
   const [isSaving, setIsSaving] = useState(false);
   const [found, setFound] = useState(null); // { question, suggestions }
   const [isSearching, setIsSearching] = useState(false);
@@ -23,7 +23,7 @@ export function BookingForm({ servers, times, selection, onChange, onDone }) {
   const question = `${toDay(start)} ${minutes} ${purpose}`;
 
   // A message is about one server and time, so clear it when either changes.
-  useEffect(() => setMessage(null), [server.id, start.getTime(), minutes]);
+  useEffect(() => setMessage(null), [setMessage, server.id, start.getTime(), minutes]);
 
   async function suggest(event) {
     // Shows the browser's own message if the purpose is still empty, because the finder needs it.

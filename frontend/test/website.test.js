@@ -42,6 +42,7 @@ test('a booking shows up on the board, can be made longer and is given back', as
   assert.equal((await saved()).slots.length, 1);
   await page.click('Add 30 minutes', 'Trying the cart page');
   await page.until(async () => (await saved()).slots.length === 2, 'The booking is not longer');
+  await page.notSee('Booked. QA 2 is yours from'); // it names the old end time
   await page.click('Release', 'Trying the cart page');
   await page.notSee('Trying the cart page');
   assert.equal((await saved()).status, 'released');
